@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "id": "io.veorasizen.blender-skills",
+  "name": "Blender Skills Plugin",
+  "version": "1.0.0",
+  "description": "Portable MCP skill-discovery plugin exposing the complete Blender Skills library to compatible AI agents.",
+  "license": "MIT",
+  "source_repository": "https://github.com/veora-sizen-dev/blender-skills",
+  "skills_root": "../.claude/skills",
+  "mcp": {
+    "transport": "stdio",
+    "command": "python",
+    "args": [
+      "plugin/server.py"
+    ],
+    "tools": [
+      "list_blender_skills",
+      "search_blender_skills",
+      "read_blender_skill",
+      "read_blender_reference",
+      "recommend_blender_workflow"
+    ]
+  },
+  "execution": {
+    "blender_execution": "Requires a separately installed and connected Blender MCP server/add-on.",
+    "network_access": false,
+    "arbitrary_code_execution": false
+  },
+  "compatibility": {
+    "protocol": "Model Context Protocol (MCP)",
+    "clients": [
+      "ChatGPT with a supported MCP connector/runtime",
+      "Claude Desktop",
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "other MCP clients"
+    ],
+    "note": "Client support and configuration differ; this manifest does not imply direct installation into the ChatGPT Plugin Store."
+  }
+}
