@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Read-only MCP server for the Blender Skills library."""
 from __future__ import annotations
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS_ROOT = (ROOT / ".claude" / "skills").resolve()
+SKILLS_ROOT = Path(os.environ.get("BLENDER_SKILLS_ROOT", str(ROOT / ".claude" / "skills"))).resolve()
 PROTOCOL_VERSION = "2024-11-05"
 
 def _safe_file(base: Path, relative: str) -> Path:
