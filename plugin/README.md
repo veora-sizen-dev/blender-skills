@@ -36,7 +36,7 @@ Configure your MCP client to launch the script with stdio transport. Example con
 }
 ```
 
-Use an absolute path on Windows, macOS, or Linux. Restart the client after saving its MCP configuration.
+Use an absolute path on Windows, macOS, or Linux. Restart the client after saving its MCP configuration. If you install the server as a Python package outside this repository, set `BLENDER_SKILLS_ROOT` to the absolute path of the repository's `.claude/skills` directory.
 
 ## Available tools
 
